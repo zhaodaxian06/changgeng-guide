@@ -31,7 +31,21 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
 
       - name: 安装依赖
-        run: pnpm install --frozen-lockfile --reporter=append-only
+        run: |
+          set +e
+          pnpm --version
+          head -3 pnpm-lock.yaml
+          pnpm install --frozen-lockfile --reporter=append-only 2>&1 | tee "$RUNNER_TEMP/install.log"
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            {
+              echo "## pnpm install 失败（exit $code）"
+              echo '```'
+              tail -80 "$RUNNER_TEMP/install.log"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit "$code"
+          fi
 
       - name: 构建静态站点
         env:
