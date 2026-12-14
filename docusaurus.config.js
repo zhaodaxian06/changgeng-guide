@@ -1,5 +1,58 @@
 // @ts-check
+const fs = require("fs");
+const path = require("path");
+const { execSync } = require("child_process");
 const { themes: prismThemes } = require("prism-react-renderer");
+
+/**
+ * 自动识别部署地址，避免手工改 url / baseUrl。
+ *
+ * 优先级：
+ *   1. 环境变量 SITE_URL / BASE_URL（自定义域名或特殊部署时用）
+ *   2. static/CNAME 文件（绑了自定义域名时）
+ *   3. git remote origin（GitHub 仓库 → GitHub Pages 地址）
+ *   4. 兜底：本地预览 http://localhost:3000
+ */
+function detectGitHubRepo() {
+  try {
+    const remote = execSync("git config --get remote.origin.url", {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    const m = remote.match(/github\.com[:/]([^/]+)\/([^/]+?)(?:\.git)?$/);
+    if (m) return { user: m[1], repo: m[2].replace(/\.git$/, "") };
+  } catch (_) {
+    /* 还没有配置 remote，忽略 */
+  }
+  return null;
+}
+
+function readCname() {
+  try {
+    const p = path.join(__dirname, "static", "CNAME");
+    if (fs.existsSync(p)) return fs.readFileSync(p, "utf8").trim() || null;
+  } catch (_) {
+    /* 忽略 */
+  }
+  return null;
+}
+
+const detected = detectGitHubRepo();
+const GH_USER = process.env.GH_USER || detected?.user || "";
+const GH_REPO = process.env.GH_REPO || detected?.repo || "";
+const REPO_URL = GH_USER ? `https://github.com/${GH_USER}/${GH_REPO}` : "";
+const HAVE_REPO = Boolean(GH_USER && GH_REPO);
+
+const cname = readCname();
+const isUserSite = /\.github\.io$/i.test(GH_REPO);
+
+const url =
+  process.env.SITE_URL ||
+  (cname ? `https://${cname}` : HAVE_REPO ? `https://${GH_USER}.github.io` : "http://localhost:3000");
+
+const baseUrl =
+  process.env.BASE_URL ||
+  (cname ? "/" : HAVE_REPO && !isUserSite ? `/${GH_REPO}/` : "/");
 
 /** @type {import('@docusaurus/types').Config} */
 module.exports = {
@@ -7,9 +60,8 @@ module.exports = {
   tagline: "清华医学学生的经验索引 · 学生自发维护，非官方",
   favicon: "img/favicon.svg",
 
-  // TODO: 拿到域名后改成正式地址，例如 https://changgeng.example.org
-  url: "https://changgeng.example.com",
-  baseUrl: "/",
+  url,
+  baseUrl,
 
   // 宽松模式：草稿期允许占位链接，避免每次写作都被构建拦住
   onBrokenLinks: "warn",
@@ -19,8 +71,8 @@ module.exports = {
     },
   },
 
-  organizationName: "changgeng",
-  projectName: "changgeng-guide",
+  organizationName: GH_USER || "changgeng",
+  projectName: GH_REPO || "changgeng-guide",
 
   i18n: {
     defaultLocale: "zh-Hans",
@@ -37,8 +89,7 @@ module.exports = {
       ({
         docs: {
           sidebarPath: require.resolve("./sidebars.js"),
-          // TODO: 建好仓库后替换成你自己的地址
-          editUrl: "https://github.com/your-org/changgeng-guide/tree/main/site/",
+          editUrl: HAVE_REPO ? `${REPO_URL}/edit/main/site/` : undefined,
           showLastUpdateTime: true,
           showLastUpdateAuthor: true,
         },
@@ -85,11 +136,9 @@ module.exports = {
           { type: "doc", docId: "intro", position: "left", label: "开始阅读" },
           { to: "/docs/about/contribute", position: "left", label: "投稿与审核" },
           { to: "/docs/about/sources", position: "left", label: "来源分级" },
-          {
-            href: "https://github.com/your-org/changgeng-guide",
-            label: "GitHub",
-            position: "right",
-          },
+          ...(HAVE_REPO
+            ? [{ href: REPO_URL, label: "GitHub", position: "right" }]
+            : []),
         ],
       },
       footer: {

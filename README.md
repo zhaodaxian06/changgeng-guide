@@ -74,33 +74,26 @@ import Disclaimer from "@site/src/components/Disclaimer";
 
 规则细节见站内「关于本站 → 来源分级」。
 
-## 部署（两条都免费）
+## 部署：GitHub Pages（不需要 Vercel）
 
-### 方案 A：Vercel（最快）
+仓库里已带好 `.github/workflows/deploy.yml`，推上 GitHub 就自动构建发布。
 
-1. 把整个仓库推到 GitHub
-2. Vercel → New Project → 导入仓库
-3. **Root Directory 填 `site`**，Framework 选 Docusaurus
-4. Deploy
+**部署地址、baseUrl、编辑链接、导航栏 GitHub 图标全部自动识别**，不用手改配置：
 
-每次 push 到 `main` 自动重新部署。
+1. 读取 `git remote origin` 得到 `用户名/仓库名`
+2. 拼出 `https://<用户名>.github.io/<仓库名>/`
+3. 若仓库名是 `<用户名>.github.io`，则自动用根路径
+4. 若存在 `static/CNAME`（自定义域名），自动以它为站点地址
+5. 也可用环境变量 `SITE_URL` / `BASE_URL` 强制覆盖
 
-### 方案 B：Cloudflare Pages（国内访问更稳）
+完整操作步骤见仓库根目录的《部署到GitHub_手把手.md》。
 
-1. Cloudflare Pages → Connect to Git
-2. Build command：`pnpm build`
-3. Build output directory：`build`
-4. Root directory：`site`
+## 本地预览与自动识别的关系
 
-> 国内访问 Vercel 偶有波动，微信内打开也可能被提示。若确定面向校内用户，优先 Cloudflare Pages 或国内服务器 + 备案域名。
+没有 remote 时站点按 `http://localhost:3000`、`baseUrl: /` 构建，`pnpm start` 正常。
+加了 remote 后本地构建会自动带上 `/仓库名/` 前缀——这是正确的，因为线上就在子路径下。
 
-## 上线前要改的三处
-
-| 位置 | 现在 | 改成 |
-| --- | --- | --- |
-| `docusaurus.config.js` → `url` | `https://changgeng.example.com` | 你的正式域名 |
-| `docusaurus.config.js` → `editUrl` | `github.com/your-org/...` | 真实仓库地址 |
-| `docusaurus.config.js` → navbar GitHub | `your-org/changgeng-guide` | 真实仓库地址 |
+> 想让本地始终按根路径预览：`SITE_URL=http://localhost:3000 BASE_URL=/ pnpm start`
 
 ## 内容红线（改代码前先读）
 
