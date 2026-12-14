@@ -11,7 +11,6 @@
 需要 Node.js ≥ 20（推荐 24）。包管理器二选一：`pnpm` 或 `npm`。
 
 ```bash
-cd site
 pnpm install        # 或 npm install
 pnpm start          # 打开 http://localhost:3000
 ```
@@ -26,7 +25,7 @@ pnpm serve
 ## 目录结构
 
 ```
-site/
+.                       ← 仓库根目录 = 站点根目录
 ├─ docs/                     ← 所有内容都在这里
 │  ├─ intro.mdx              ← 首页「开始阅读」
 │  ├─ 10-报考与入学/          ← 数字前缀决定侧边栏顺序

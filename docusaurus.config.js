@@ -89,7 +89,7 @@ module.exports = {
       ({
         docs: {
           sidebarPath: require.resolve("./sidebars.js"),
-          editUrl: HAVE_REPO ? `${REPO_URL}/edit/main/site/` : undefined,
+          editUrl: HAVE_REPO ? `${REPO_URL}/edit/main/` : undefined,
           showLastUpdateTime: true,
           showLastUpdateAuthor: true,
         },
