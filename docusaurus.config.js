@@ -13,7 +13,11 @@ module.exports = {
 
   // 宽松模式：草稿期允许占位链接，避免每次写作都被构建拦住
   onBrokenLinks: "warn",
-  onBrokenMarkdownLinks: "warn",
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: "warn",
+    },
+  },
 
   organizationName: "changgeng",
   projectName: "changgeng-guide",
