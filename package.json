@@ -32,5 +32,8 @@
     "overrides": {
       "webpack": "5.101.3"
     }
+  },
+  "overrides": {
+    "webpack": "5.101.3"
   }
 }
