@@ -2,6 +2,9 @@
 
 清华医学相关学生的经验索引。**学生自发维护，非官方。**
 
+> 线上地址：https://zhaodaxian06.github.io/changgeng-guide/
+> 仓库：https://github.com/zhaodaxian06/changgeng-guide
+
 技术方案：Docusaurus 3（纯静态）+ Git 工作流 + 免费静态托管。无服务器、无数据库、无用户账号。
 
 ---
@@ -76,6 +79,10 @@ import Disclaimer from "@site/src/components/Disclaimer";
 ## 部署：GitHub Pages（不需要 Vercel）
 
 仓库里已带好 `.github/workflows/deploy.yml`，推上 GitHub 就自动构建发布。
+
+> 工作流用 **npm** 安装与构建（`npm install --legacy-peer-deps` + `npm run build`）。
+> 本地仍可用 pnpm；两者通过 package.json 里的 `overrides` 各自固定 webpack 5.101.3，
+> 因为 webpack 5.113 与 Docusaurus 依赖的 webpackbar 不兼容。
 
 **部署地址、baseUrl、编辑链接、导航栏 GitHub 图标全部自动识别**，不用手改配置：
 
