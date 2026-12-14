@@ -23,6 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 首次运行时自动打开 Pages（Source = GitHub Actions），省掉手工点 Settings
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
       - uses: pnpm/action-setup@v4
         with:
           version: 11
@@ -41,8 +46,6 @@ jobs:
           GH_USER: ${{ github.repository_owner }}
           GH_REPO: ${{ github.event.repository.name }}
         run: pnpm build
-
-      - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
