@@ -1,0 +1,12 @@
+{
+  "label": "关于本站",
+  "position": 90,
+  "collapsible": true,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "slug": "/about",
+    "title": "关于本站",
+    "description": "定位与边界、来源分级、投稿与审核、隐私与免责、路线图与经费。"
+  }
+}
