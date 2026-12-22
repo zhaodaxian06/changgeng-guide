@@ -134,8 +134,8 @@ module.exports = {
         },
         items: [
           { type: "doc", docId: "intro", position: "left", label: "开始阅读" },
-          { to: "/docs/about/contribute", position: "left", label: "投稿与审核" },
-          { to: "/docs/about/sources", position: "left", label: "来源分级" },
+          { to: "/docs/contribute/review", position: "left", label: "投稿与审核" },
+          { to: "/docs/contribute/sources", position: "left", label: "来源分级" },
           ...(HAVE_REPO
             ? [{ href: REPO_URL, label: "GitHub", position: "right" }]
             : []),
@@ -148,14 +148,16 @@ module.exports = {
             title: "阅读",
             items: [
               { label: "开始阅读", to: "/docs/intro" },
-              { label: "科室与轮转", to: "/docs/wards/rules" },
+              { label: "七条路线怎么选", to: "/docs/programs/tracks" },
+              { label: "临床与轮转", to: "/docs/clinical/rotation" },
             ],
           },
           {
             title: "参与",
             items: [
-              { label: "投稿与审核流程", to: "/docs/about/contribute" },
-              { label: "来源分级规则", to: "/docs/about/sources" },
+              { label: "投稿与审核流程", to: "/docs/contribute/review" },
+              { label: "来源分级规则", to: "/docs/contribute/sources" },
+              { label: "科室条目写作规则", to: "/docs/contribute/ward-entry" },
             ],
           },
           {

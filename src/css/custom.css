@@ -433,3 +433,43 @@ html[data-theme="dark"] .cg-card {
     display: none;
   }
 }
+
+/* ---------- 适用性条 ---------- */
+
+.cg-applies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0 0 1.3rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--cg-line);
+  border-left: 3px solid var(--cg-teal);
+  border-radius: 0 10px 10px 0;
+  background: var(--cg-bg-soft);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.cg-applies__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.cg-applies__k {
+  color: var(--cg-ink-soft);
+  white-space: nowrap;
+}
+
+.cg-applies__v {
+  color: var(--cg-ink);
+}
+
+.cg-applies__item--yes .cg-applies__v {
+  color: var(--cg-teal);
+  font-weight: 600;
+}
+
+.cg-applies__item--no .cg-applies__v {
+  color: var(--cg-ink-soft);
+}

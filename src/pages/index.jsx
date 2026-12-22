@@ -5,22 +5,46 @@ import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 
 const ENTRIES = [
   {
-    to: "/docs/admission",
-    title: "专硕研究生",
-    tag: "报考 → 毕业",
-    desc: "报考流程、复试与导师双选、规培衔接、毕业与学位。按时间线组织。",
+    to: "/docs/tags/八年制",
+    title: "八年制",
+    tag: "8 年 · 阶段临床",
+    desc: "卓越医师-科学家 / 协和。基础、科研、临床三段怎么排，什么时候进医院。",
   },
   {
-    to: "/docs/clinical",
-    title: "临床八年制",
-    tag: "见实习",
-    desc: "轮转安排、出科考核、值班与请假。以「这一科怎么过」为单位。",
+    to: "/docs/tags/专硕",
+    title: "专硕",
+    tag: "全程临床 · 住培并轨",
+    desc: "临床医学专业学位硕士。报考、轮转、出科、住培结业与学位。",
   },
   {
-    to: "/docs/bme",
+    to: "/docs/tags/4-4",
+    title: "4+4",
+    tag: "4 年 · 第 3 年实习",
+    desc: "卓越学者型医师项目。非医学本科推免入口，2 年医学 + 1 年实习 + 1 年进阶。",
+  },
+  {
+    to: "/docs/tags/专博",
+    title: "专博",
+    tag: "部分临床 · 住三院",
+    desc: "卓越医师（全日制/非全日制）。申请—考核、住培证、住三院之一、偶尔回校上课。",
+  },
+  {
+    to: "/docs/tags/医工交叉",
     title: "医工交叉",
-    tag: "双导师",
-    desc: "双导师与课题衔接、数据合规、论文与专利的边界。",
+    tag: "不进临床 · 两地跑",
+    desc: "临床医学交叉人才培养项目。1 年课程 + 1–2 年实践科研，双导师与数据合规。",
+  },
+  {
+    to: "/docs/tags/学硕-学博",
+    title: "学硕 / 学博",
+    tag: "不进临床 · 两地跑",
+    desc: "学术学位方向。课程、科研、毕业要求，本部与医院两头跑。",
+  },
+  {
+    to: "/docs/programs/tracks",
+    title: "我不确定自己属于哪类",
+    tag: "对照表",
+    desc: "七条路线怎么选：学位、学制、入口、什么时候进医院，一页对齐。",
   },
 ];
 
@@ -56,7 +80,7 @@ export default function Home() {
             <Link className="cg-btn cg-btn--primary" to="/docs/intro">
               开始阅读
             </Link>
-            <Link className="cg-btn" to="/docs/about/contribute">
+            <Link className="cg-btn" to="/docs/contribute/review">
               我要投稿
             </Link>
           </div>
@@ -93,7 +117,7 @@ export default function Home() {
             ))}
           </div>
           <p className="cg-links">
-            规则细节：<Link to="/docs/about/sources">来源分级</Link>
+            规则细节：<Link to="/docs/contribute/sources">来源分级</Link>
             {" · "}
             <Link to="/docs/about/privacy">隐私与免责</Link>
             {" · "}
