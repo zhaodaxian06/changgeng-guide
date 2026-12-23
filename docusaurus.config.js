@@ -58,7 +58,7 @@ const baseUrl =
 module.exports = {
   title: "长庚指南",
   tagline: "清华医学学生的经验索引 · 学生自发维护，非官方",
-  favicon: "img/favicon.svg",
+  favicon: "img/favicon.png",
 
   url,
   baseUrl,
@@ -128,9 +128,9 @@ module.exports = {
         title: "长庚指南",
         hideOnScroll: true,
         logo: {
-          alt: "长庚指南",
-          src: "img/logo.svg",
-          srcDark: "img/logo.svg",
+          alt: "清华大学临床医学院",
+          src: "img/logo.png",
+          srcDark: "img/logo-dark.png",
         },
         items: [
           { type: "doc", docId: "intro", position: "left", label: "开始阅读" },
