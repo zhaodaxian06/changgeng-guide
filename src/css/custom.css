@@ -473,3 +473,24 @@ html[data-theme="dark"] .cg-card {
 .cg-applies__item--no .cg-applies__v {
   color: var(--cg-ink-soft);
 }
+
+/* ---------- 配图与图注 ---------- */
+
+.cg-figure {
+  margin: 1.3rem 0;
+}
+
+.cg-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--cg-line);
+}
+
+.cg-figure figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--cg-ink-soft);
+}

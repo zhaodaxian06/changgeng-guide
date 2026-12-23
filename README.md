@@ -102,6 +102,22 @@ import Disclaimer from "@site/src/components/Disclaimer";
 7. **少用修辞。** 不用"不是……而是……""本质上""这一步的代价是"。
 8. 结尾固定"来源"，写明等级、依据、核实人、日期、是否可能过期。
 
+## 配图
+
+图片放 `static/img/...`，正文用 `Figure` 组件，图注里写图源：
+
+```mdx
+import Figure from "@site/src/components/Figure";
+
+<Figure
+  src="/img/changgeng/dorm-bed.webp"
+  alt="长庚博士后公寓宿舍"
+  caption="长庚博士后公寓宿舍（图源：《长庚指南攻略 1.0》）"
+/>
+```
+
+含患者信息、个人联系方式或内部系统截图的图不要放到公开站。
+
 ## 部署：GitHub Pages（不需要 Vercel）
 
 仓库里已带好 `.github/workflows/deploy.yml`，推上 GitHub 就自动构建发布。
